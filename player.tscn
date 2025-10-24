@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0kkyo0p343se"]
+
+[ext_resource type="Material" uid="uid://b836x4cp0085p" path="res://ball.tres" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://bklgwq01gqd0v" path="res://camera_3d2.gd" id="2_onrkg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_kxv4q"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ie8eq"]
+
+[node name="player" type="RigidBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.20199, 0.711509, -0.415456)
+material_override = ExtResource("1_onrkg")
+mesh = SubResource("SphereMesh_kxv4q")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.20199, 0.711509, -0.415456)
+shape = SubResource("SphereShape3D_ie8eq")
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.958372, 0.285521, 0, -0.285521, 0.958372, 1.1858, 1.21764, 1.05944)
+top_level = true
+script = ExtResource("2_onrkg")
+follow_target = NodePath("..")
+offset = Vector3(-2, 1.5, 0)
